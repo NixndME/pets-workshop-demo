@@ -79,5 +79,10 @@ def get_dog(id: int) -> tuple[Response, int] | Response:
 
 ## HERE
 
+@app.route('/api/health', methods=['GET'])
+def health() -> Response:
+    """Return health status and number of dogs."""
+    return jsonify({'status': 'ok', 'dogs': db.session.query(Dog).count()})
+
 if __name__ == '__main__':
     app.run(debug=True, port=5100) # Port 5100 to avoid macOS conflicts
